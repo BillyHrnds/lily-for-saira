@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FORRR SAIRAAAAAAAAAAAA MY LOVEEEE</title>
+  <meta name="theme-color" content="#050505" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #050505;
+      color: #ffe2ee;
+      font-family: Consolas, "JetBrains Mono", "Courier New", monospace;
+      overflow: hidden;
+    }
+
+    main {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #050505;
+    }
+
+    video {
+      max-width: 100vw;
+      max-height: 100dvh;
+      width: auto;
+      height: 100dvh;
+      object-fit: contain;
+      display: block;
+      background: #050505;
+    }
+
+    @media (max-aspect-ratio: 9/16) {
+      video {
+        width: 100vw;
+        height: auto;
+      }
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(20, 20, 24, 0.72);
+      border: 1px solid rgba(255, 226, 238, 0.2);
+      color: rgba(255, 226, 238, 0.85);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      opacity: 0.75;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hint:hover {
+      opacity: 1;
+      border-color: rgba(255, 226, 238, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <video
+      id="lilyVideo"
+      src="./lily.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+    <button class="hint" id="replayBtn" type="button" title="Replay from start">
+      replay
+    </button>
+  </main>
+
+  <script>
+    const video = document.getElementById("lilyVideo");
+    const replayBtn = document.getElementById("replayBtn");
+
+    video.addEventListener("click", () => {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    });
+
+    replayBtn.addEventListener("click", () => {
+      video.currentTime = 0;
+      video.play();
+    });
+  </script>
+</body>
+</html>
